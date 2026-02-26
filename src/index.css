@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cafe-bg: #0d0d0d;
+  --color-cafe-alt: #111111;
+  --color-cafe-card: #1a1a1a;
+  --color-cafe-red: #e63946;
+  --color-cafe-red-deep: #b5202c;
+  --color-cafe-red-glow: #ff6b7a;
+  --color-cafe-gold: #f4a261;
+  --color-cafe-muted: #999999;
+  --color-cafe-offwhite: #f2f2f2;
+
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-playfair: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
+  --font-dancing: "Dancing Script", cursive;
+}
+
+body {
+  background-color: var(--color-cafe-bg);
+  color: var(--color-cafe-offwhite);
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e63946;
+}
+
+/* Utilities */
+.text-shadow-sm {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+.text-shadow-lg {
+  text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+}
+
+/* Animations */
+@keyframes float-orb {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(30px, -50px); }
+  66% { transform: translate(-20px, 20px); }
+  100% { transform: translate(0, 0); }
+}
+
+.animate-float-orb {
+  animation: float-orb 20s infinite ease-in-out;
+}
+
+@keyframes scroll-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-scroll-x {
+  animation: scroll-x 30s linear infinite;
+}
+
+.pause-on-hover:hover {
+  animation-play-state: paused;
+}
