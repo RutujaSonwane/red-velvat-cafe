@@ -54,11 +54,11 @@ const MENU_ITEMS: MenuItem[] = [
   
   // Tea
   { id: 't1', name: 'Kashmiri Chai', desc: 'Pink, royal, legendary', image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1200&q=80', price: 150, rating: 4.9, reviews: 2400, category: 'tea', featured: true },
-  { id: 't2', name: 'Masala Chai', desc: "Pune's soul", image: 'https://images.unsplash.com/photo-1597318038435-7b8f2f50fdf9?auto=format&fit=crop&w=1200&q=80', price: 90, category: 'tea' },
+  { id: 't2', name: 'Masala Chai', desc: "Pune's soul", image: 'https://source.unsplash.com/1200x900/?masala-chai,tea', price: 90, category: 'tea' },
   { id: 't3', name: 'Saffron Milk Tea', desc: 'Golden indulgence', image: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=1200&q=80', price: 180, category: 'tea' },
 
   // Breakfast
-  { id: 'b1', name: 'Butter Croissant', desc: 'Flaky Parisian gold', image: 'https://images.unsplash.com/photo-1555507036-ab794f5750c9?auto=format&fit=crop&w=1200&q=80', price: 130, category: 'breakfast' },
+  { id: 'b1', name: 'Butter Croissant', desc: 'Flaky Parisian gold', image: 'https://source.unsplash.com/1200x900/?butter-croissant,pastry', price: 130, category: 'breakfast' },
   { id: 'b2', name: 'Avocado Toast', desc: 'Fresh & vibrant', image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=1200&q=80', price: 240, category: 'breakfast' },
   { id: 'b3', name: 'Banana Pancakes', desc: 'Fluffy cloud stacks', image: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=1200&q=80', price: 220, category: 'breakfast' },
   { id: 'b4', name: 'Eggs Benedict', desc: 'Brunch royalty', image: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1200&q=80', price: 280, category: 'breakfast' },
@@ -362,43 +362,7 @@ export default function App() {
               Explore Menu
             </a>
           </motion.div>
-        </motion.div>
-
-        {/* Infinite Carousel */}
-        <motion.div 
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-          className="absolute bottom-12 w-full overflow-hidden z-20"
-        >
-          <div className="flex w-[200%] animate-scroll-x hover:pause-on-hover">
-            {[...MENU_ITEMS.filter(i => i.category === 'coffee' || i.category === 'tea').slice(0, 8), ...MENU_ITEMS.filter(i => i.category === 'coffee' || i.category === 'tea').slice(0, 8)].map((item, idx) => (
-              <div key={`${item.id}-${idx}`} className="w-[300px] flex-shrink-0 mx-4 bg-cafe-card/80 backdrop-blur-sm border border-white/5 p-4 rounded-2xl hover:scale-105 transition-transform duration-300 group cursor-pointer">
-                <div className="flex justify-between items-start mb-3">
-                  <div className="w-12 h-12 rounded-full bg-cafe-red/10 flex items-center justify-center text-2xl">
-                    {item.category === 'coffee' ? '☕' : '🫖'}
-                  </div>
-                  {item.featured && (
-                    <span className="bg-cafe-red text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">
-                      #1 Pick
-                    </span>
-                  )}
-                </div>
-                <h3 className="font-playfair text-white text-xl font-bold mb-1">{item.name}</h3>
-                <p className="text-cafe-muted text-xs mb-3">{item.desc}</p>
-                <div className="flex justify-between items-center border-t border-white/10 pt-3">
-                  <div className="flex items-center gap-1 text-cafe-gold text-xs">
-                    <Star size={12} fill="currentColor" />
-                    <span>{item.rating}</span>
-                    <span className="text-cafe-muted">({item.reviews})</span>
-                  </div>
-                  <span className="text-cafe-gold font-bold font-mono">₹{item.price}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-      </section>
+        </motion.div>`r`n      </section>
 
       {/* Stats Section */}
       <section className="py-20 bg-gradient-to-r from-cafe-alt to-cafe-bg border-y border-white/5">
@@ -745,4 +709,5 @@ export default function App() {
     </div>
   );
 }
+
 
